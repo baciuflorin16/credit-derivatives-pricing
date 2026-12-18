@@ -68,7 +68,7 @@ credit-derivatives-pricing/
 ├── tests/
 │   └── test_models.py                 # Self-contained pytest suite (no proprietary data required)
 ├── data/
-│   └── README.md                      # Expected Excel schema (raw Bloomberg files gitignored)
+│   └── README.md                      # Note on omitted market-data inputs
 ├── figures/                           # High-resolution diagnostic charts
 └── report/
     └── credit_derivatives_report.pdf  # Complete quantitative report
@@ -81,12 +81,25 @@ credit-derivatives-pricing/
 ```bash
 pip install -r requirements.txt
 
-# Run unit tests on mathematical invariants (self-contained, no external data needed)
+# Run unit tests verifying all pricing invariants on synthetic data
 pytest -v
-
-# Reproduce full pipeline and figures (requires local Excel inputs in data/)
-python run_all.py --market-data data/market_data.xlsx --cds-series data/CDS_time_series.xlsx
 ```
+
+To rerun the full pipeline and regenerate figures from local Excel inputs:
+
+```bash
+python run_all.py --market-data path/to/market_data.xlsx --cds-series path/to/cds_series.xlsx
+```
+
+---
+
+## References
+
+- Svensson, L. E. O. (1994). *Estimating and Interpreting Forward Interest Rates: Sweden 1992–1994*. NBER Working Paper No. 4871.
+- Brigo, D., & Mercurio, F. (2006). *Interest Rate Models — Theory and Practice* (2nd ed.). Springer.
+- O'Kane, D. (2008). *Modelling Single-name and Multi-name Credit Derivatives*. Wiley Finance.
+- Li, D. X. (2000). *On Default Correlation: A Copula Function Approach*. Journal of Fixed Income, 9(4), 43–54.
+- Genz, A. (1992). *Numerical Computation of Multivariate Normal Probabilities*. Journal of Computational and Graphical Statistics, 1(2), 141–149.
 
 ---
 

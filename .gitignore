@@ -8,7 +8,7 @@ venv/
 .eggs/
 *.egg-info/
 
-# Proprietary / Bloomberg market data (not redistributed)
+# Local market data files (not redistributed)
 data/*.xlsx
 data/*.xls
 data/*.csv

@@ -55,7 +55,7 @@ class BasketPricingResult:
 
 
 def load_cds_time_series(filepath: str | Path) -> tuple[list[str], pd.DataFrame]:
-    """Read Bloomberg-exported daily 5Y CDS spreads and sort chronologically."""
+    """Read daily 5Y CDS spread time series from Excel and sort chronologically."""
     raw = pd.read_excel(filepath, header=None)
     names = [str(x).strip() for x in raw.iloc[0, 1:].tolist()]
     spreads = raw.iloc[8:, 1:].astype(float).copy()
