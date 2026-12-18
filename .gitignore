@@ -1,0 +1,22 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.venv/
+venv/
+.eggs/
+*.egg-info/
+
+# Proprietary / Bloomberg market data (not redistributed)
+data/*.xlsx
+data/*.xls
+data/*.csv
+!data/README.md
+
+# Generated tabular exports & OS artifacts
+outputs/*.xlsx
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
